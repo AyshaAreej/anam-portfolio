@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anam – Senior QA Engineer & Automation Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface2: #f1f5f9;
+    --border: rgba(0,0,0,0.08);
+    --accent: #5b4ceb;
+    --accent2: #e05b14;
+    --accent3: #0ea5e9;
+    --text: #475569;
+    --muted: #64748b;
+    --white: #0f172a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: color 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--accent);
+    color: #fff !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 6px;
+    font-weight: 600 !important;
+    transition: opacity 0.2s !important;
+  }
+  .nav-cta:hover { opacity: 0.85; color: #fff !important; }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: 0.3s; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+  .orb1 { width: 500px; height: 500px; background: rgba(124,106,247,0.18); top: -100px; right: -100px; animation: drift 8s ease-in-out infinite; }
+  .orb2 { width: 350px; height: 350px; background: rgba(90,247,200,0.1); bottom: -50px; left: -80px; animation: drift 10s ease-in-out infinite reverse; }
+  .orb3 { width: 250px; height: 250px; background: rgba(247,162,106,0.1); top: 40%; left: 40%; animation: drift 12s ease-in-out infinite 2s; }
+
+  @keyframes drift {
+    0%, 100% { transform: translate(0,0) scale(1); }
+    33% { transform: translate(30px,-20px) scale(1.05); }
+    66% { transform: translate(-20px,30px) scale(0.95); }
+  }
+
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(124,106,247,0.12);
+    border: 1px solid rgba(124,106,247,0.3);
+    border-radius: 100px;
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 1rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+    display: block;
+  }
+
+  .hero-tagline {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s 0.2s ease both;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 30px rgba(124,106,247,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(124,106,247,0.5); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--accent); background: rgba(124,106,247,0.06); }
+
+  /* STATS CARD */
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .stat-card:hover { transform: translateY(-4px); border-color: rgba(124,106,247,0.3); }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent3));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .stat-card:hover::before { opacity: 1; }
+
+  .stat-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--white);
+    display: block;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION STYLES */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 1rem;
+    line-height: 1.15;
+  }
+
+  .section-sub {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 560px;
+    margin-bottom: 3.5rem;
+    line-height: 1.7;
+  }
+
+  /* EXPERTISE */
+  #expertise { background: var(--surface); }
+
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .exp-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .exp-card:hover { transform: translateY(-6px); border-color: rgba(91, 76, 235, 0.35); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+
+  .exp-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .exp-title {
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+
+  .exp-list { list-style: none; }
+  .exp-list li {
+    font-size: 0.875rem;
+    color: var(--muted);
+    padding: 0.35rem 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .exp-list li:last-child { border-bottom: none; }
+  .exp-list li::before { content: '→'; color: var(--accent3); font-size: 0.75rem; flex-shrink: 0; }
+
+  .exp-highlight {
+    margin-top: 1.2rem;
+    background: rgba(124,106,247,0.08);
+    border: 1px solid rgba(124,106,247,0.2);
+    border-radius: 8px;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* PROJECTS */
+  .projects-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.55rem 1.2rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .tab-btn.active, .tab-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent3));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .project-card:hover { transform: translateY(-5px); border-color: rgba(91, 76, 235, 0.25); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+  .project-card:hover::after { transform: scaleX(1); }
+
+  .proj-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.8rem; }
+  .proj-icon { font-size: 1.8rem; }
+  .proj-result {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    background: rgba(90,247,200,0.1);
+    border: 1px solid rgba(90,247,200,0.25);
+    color: var(--accent3);
+    padding: 0.3rem 0.7rem;
+    border-radius: 100px;
+  }
+
+  .proj-name {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--white);
+    margin-bottom: 0.25rem;
+  }
+  .proj-url { font-size: 0.78rem; color: var(--accent); text-decoration: none; margin-bottom: 0.9rem; display: block; }
+  .proj-url:hover { text-decoration: underline; }
+
+  .proj-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+  .proj-tag {
+    font-size: 0.72rem;
+    background: var(--surface2);
+    color: var(--muted);
+    padding: 0.25rem 0.65rem;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+  }
+
+  .proj-result-full {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent2);
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* AUTOMATION PROJECTS */
+  .auto-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .auto-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.3s;
+  }
+  .auto-card:hover { transform: translateY(-5px); border-color: rgba(224, 91, 20, 0.35); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+
+  .auto-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem; }
+  .auto-icon-wrap {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+  .auto-icon-wrap.purple { background: rgba(124,106,247,0.15); }
+  .auto-icon-wrap.orange { background: rgba(247,162,106,0.15); }
+  .auto-icon-wrap.green { background: rgba(90,247,200,0.15); }
+  .auto-icon-wrap.blue { background: rgba(106,162,247,0.15); }
+
+  .auto-title { font-weight: 700; color: var(--white); font-size: 0.95rem; }
+  .auto-sub { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+
+  .auto-list { list-style: none; margin-bottom: 1rem; }
+  .auto-list li {
+    font-size: 0.85rem;
+    color: var(--muted);
+    padding: 0.3rem 0;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .auto-list li::before { content: '◆'; font-size: 0.45rem; color: var(--accent); margin-top: 0.4rem; flex-shrink: 0; }
+
+  .auto-result {
+    background: linear-gradient(135deg, rgba(124,106,247,0.1), rgba(90,247,200,0.05));
+    border: 1px solid rgba(124,106,247,0.2);
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    font-size: 0.82rem;
+    color: var(--accent3);
+    font-weight: 600;
+  }
+
+  /* SKILLS SECTION */
+  #skills { background: var(--surface); }
+
+  .skills-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: 3rem;
+  }
+
+  .skill-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1.1rem;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    cursor: default;
+    transition: all 0.25s;
+    white-space: nowrap;
+  }
+  .skill-pill:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); box-shadow: 0 4px 20px rgba(124,106,247,0.2); }
+  .skill-pill.featured { border-color: rgba(124,106,247,0.4); background: rgba(124,106,247,0.07); color: var(--accent); }
+
+  /* WHY CHOOSE ME */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .why-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.3s;
+    text-align: center;
+  }
+  .why-card:hover { border-color: rgba(124,106,247,0.3); transform: translateY(-4px); }
+
+  .why-icon {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(124,106,247,0.2), rgba(90,247,200,0.1));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    margin: 0 auto 1.2rem;
+  }
+
+  .why-title { font-weight: 700; color: var(--white); margin-bottom: 0.5rem; font-size: 1rem; }
+  .why-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+
+  /* HIGHLIGHTS */
+  .highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.2rem;
+    margin-top: 3rem;
+  }
+
+  .highlight-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1.2rem;
+    background: var(--surface2);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s;
+  }
+  .highlight-item:hover { border-color: rgba(90,247,200,0.3); }
+  .hi-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent3); flex-shrink: 0; }
+  .hi-text { font-size: 0.875rem; color: var(--muted); }
+  .hi-text strong { color: var(--white); display: block; font-size: 0.8rem; }
+
+  /* CTA */
+  .cta-section {
+    background: linear-gradient(135deg, rgba(124,106,247,0.12) 0%, rgba(90,247,200,0.05) 100%);
+    border: 1px solid rgba(124,106,247,0.2);
+    border-radius: 24px;
+    padding: 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(124,106,247,0.15), transparent 70%);
+    top: -100px; left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: var(--white);
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .cta-sub { color: var(--muted); font-size: 1.05rem; margin-bottom: 2.5rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+
+  .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+  }
+  .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap; gap: 1rem; }
+  .footer-copy { font-size: 0.85rem; color: var(--muted); }
+  .footer-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    background: rgba(124,106,247,0.1);
+    border: 1px solid rgba(124,106,247,0.2);
+    padding: 0.4rem 0.9rem;
+    border-radius: 100px;
+  }
+
+  /* SCROLL ANIMATION */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--surface); padding: 1.5rem; border-bottom: 1px solid var(--border); gap: 1.2rem; }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+    .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+    section { padding: 4rem 1.2rem; }
+    .cta-section { padding: 2.5rem 1.5rem; }
+    .footer-inner { flex-direction: column; text-align: center; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-stats { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Anam<span>.</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#automation">Automation</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-orb orb3"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">Available for Projects</div>
+      <h1 class="hero-name">
+        ANAM
+        <em>QA Engineer.</em>
+      </h1>
+      <p class="hero-tagline">
+        Delivering flawless, scalable software through expert testing, intelligent automation & seamless CRM integrations. 6+ years of proven excellence.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">View My Work</a>
+        <a href="#contact" class="btn-outline">Let's Talk</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <span class="stat-num">6+</span>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">5K+</span>
+        <div class="stat-label">Test Cases Executed</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">100K+</span>
+        <div class="stat-label">Leads Managed</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">70%</span>
+        <div class="stat-label">Time Saved via Automation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="container">
+    <p class="section-label reveal">Core Expertise</p>
+    <h2 class="section-title reveal">What I Do Best</h2>
+    <p class="section-sub reveal">Combining deep technical testing knowledge with powerful automation to ship products that scale.</p>
+
+    <div class="expertise-grid">
+      <div class="exp-card reveal">
+        <span class="exp-icon">🎯</span>
+        <div class="exp-title">Manual Testing</div>
+        <ul class="exp-list">
+          <li>Comprehensive test planning & strategy</li>
+          <li>Functional, UI/UX & security testing</li>
+          <li>Cross-browser & mobile compatibility</li>
+          <li>API & database validation</li>
+          <li>Bug tracking (JIRA, TestRail, ClickUp)</li>
+        </ul>
+      </div>
+
+      <div class="exp-card reveal reveal-delay-1">
+        <span class="exp-icon">⚡</span>
+        <div class="exp-title">Automation Testing</div>
+        <ul class="exp-list">
+          <li>Framework design (Selenium, Cypress, Playwright)</li>
+          <li>CI/CD integration & test reporting</li>
+          <li>Data-driven & BDD testing</li>
+          <li>Python scripting for custom solutions</li>
+        </ul>
+        <div class="exp-highlight">70% reduction in regression time</div>
+      </div>
+
+      <div class="exp-card reveal reveal-delay-2">
+        <span class="exp-icon">🔄</span>
+        <div class="exp-title">CRM & Automation Platforms</div>
+        <ul class="exp-list">
+          <li>GoHighLevel: Funnel architect & campaign builder</li>
+          <li>Zoho CRM: Lead management & data migration</li>
+          <li>Make.com: Healthcare & Email RAG workflows</li>
+          <li>Zapier: Multi-app integrations & lead capture</li>
+          <li>n8n: AI agents & self-hosted solutions</li>
+        </ul>
+      </div>
+
+      <div class="exp-card reveal reveal-delay-3">
+        <span class="exp-icon">🛠️</span>
+        <div class="exp-title">Technical Stack</div>
+        <ul class="exp-list">
+          <li>Languages: Python, JavaScript (Expert)</li>
+          <li>Tools: Postman, Git, Jenkins, GitHub Actions</li>
+          <li>Databases: MySQL, PostgreSQL</li>
+          <li>Methodologies: Agile, Scrum, SDLC, STLC</li>
+          <li>Specialties: API & performance testing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <p class="section-label reveal">Portfolio</p>
+    <h2 class="section-title reveal">Manual Testing Projects</h2>
+    <p class="section-sub reveal">Real-world projects with measurable impact — from e-commerce to education platforms.</p>
+
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <div class="proj-header">
+          <span class="proj-icon">🔧</span>
+          <span class="proj-result">95% fewer bugs</span>
+        </div>
+        <div class="proj-name">Leak-Stop Canada</div>
+        <a href="https://leak-stop.ca" target="_blank" class="proj-url">↗ leak-stop.ca</a>
+        <div class="proj-tags">
+          <span class="proj-tag">Booking System</span>
+          <span class="proj-tag">Payment Gateway</span>
+          <span class="proj-tag">Cross-Browser</span>
+          <span class="proj-tag">Mobile</span>
+        </div>
+        <p class="proj-result-full">📊 95% reduction in post-launch complaints · 40+ critical bugs documented</p>
+      </div>
+
+      <div class="project-card reveal reveal-delay-1">
+        <div class="proj-header">
+          <span class="proj-icon">🍸</span>
+          <span class="proj-result">Zero critical bugs</span>
+        </div>
+        <div class="proj-name">The Cocktail Bot UK</div>
+        <a href="https://thecocktailbot.co.uk" target="_blank" class="proj-url">↗ thecocktailbot.co.uk</a>
+        <div class="proj-tags">
+          <span class="proj-tag">E-commerce</span>
+          <span class="proj-tag">Stripe</span>
+          <span class="proj-tag">Algorithms</span>
+          <span class="proj-tag">Performance</span>
+        </div>
+        <p class="proj-result-full">🎯 Zero critical bugs at launch</p>
+      </div>
+
+      <div class="project-card reveal reveal-delay-2">
+        <div class="proj-header">
+          <span class="proj-icon">🎓</span>
+          <span class="proj-result">5,000+ students</span>
+        </div>
+        <div class="proj-name">OLCM HR Pakistan</div>
+        <a href="https://olcmhr.edu.pk" target="_blank" class="proj-url">↗ olcmhr.edu.pk</a>
+        <div class="proj-tags">
+          <span class="proj-tag">Student Enrollment</span>
+          <span class="proj-tag">Security</span>
+          <span class="proj-tag">WCAG</span>
+          <span class="proj-tag">Database</span>
+        </div>
+        <p class="proj-result-full">🏆 Secure platform serving 5,000+ students</p>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="proj-header">
+          <span class="proj-icon">🌍</span>
+          <span class="proj-result">Multilingual</span>
+        </div>
+        <div class="proj-name">Sesi Sendleleni</div>
+        <a href="https://sesisendleleni.org.za" target="_blank" class="proj-url">↗ sesisendleleni.org.za</a>
+        <div class="proj-tags">
+          <span class="proj-tag">English/Zulu/Xhosa</span>
+          <span class="proj-tag">Donations</span>
+          <span class="proj-tag">CMS</span>
+          <span class="proj-tag">Mobile-first</span>
+        </div>
+        <p class="proj-result-full">🌍 Accessible platform serving diverse community</p>
+      </div>
+
+      <div class="project-card reveal reveal-delay-1">
+        <div class="proj-header">
+          <span class="proj-icon">📱</span>
+          <span class="proj-result">Live on Play Store</span>
+        </div>
+        <div class="proj-name">Quotes Mobile App</div>
+        <a href="#" class="proj-url">↗ Google Play Store</a>
+        <div class="proj-tags">
+          <span class="proj-tag">Android</span>
+          <span class="proj-tag">UI Testing</span>
+          <span class="proj-tag">Performance</span>
+          <span class="proj-tag">Cross-device</span>
+        </div>
+        <p class="proj-result-full">⭐ Published on Google Play Store</p>
+      </div>
+
+      <div class="project-card reveal reveal-delay-2">
+        <div class="proj-header">
+          <span class="proj-icon">🎨</span>
+          <span class="proj-result">Smooth UX</span>
+        </div>
+        <div class="proj-name">Gradient Blinds Design</div>
+        <a href="https://gradi-blinds.learnframer.site" target="_blank" class="proj-url">↗ gradi-blinds.learnframer.site</a>
+        <div class="proj-tags">
+          <span class="proj-tag">Interactive UI</span>
+          <span class="proj-tag">Animations</span>
+          <span class="proj-tag">Responsive</span>
+          <span class="proj-tag">UX</span>
+        </div>
+        <p class="proj-result-full">✨ Smooth, polished interactive experience</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTOMATION PROJECTS -->
+<section id="automation" style="background: var(--surface);">
+  <div class="container">
+    <p class="section-label reveal">CRM & Automation</p>
+    <h2 class="section-title reveal">Automation Projects</h2>
+    <p class="section-sub reveal">End-to-end automation workflows that save time, recover revenue, and scale businesses.</p>
+
+    <div class="auto-grid">
+      <div class="auto-card reveal">
+        <div class="auto-header">
+          <div class="auto-icon-wrap purple">🏥</div>
+          <div>
+            <div class="auto-title">Healthcare Practice Management</div>
+            <div class="auto-sub">GoHighLevel Platform</div>
+          </div>
+        </div>
+        <ul class="auto-list">
+          <li>12-touchpoint patient acquisition funnel</li>
+          <li>Automated SMS + Email appointment reminders</li>
+          <li>Webhook integration with practice software</li>
+          <li>Missed call text-back automation</li>
+        </ul>
+        <div class="auto-result">📈 35% fewer no-shows · 50% increase in lead conversion</div>
+      </div>
+
+      <div class="auto-card reveal reveal-delay-1">
+        <div class="auto-header">
+          <div class="auto-icon-wrap orange">🏢</div>
+          <div>
+            <div class="auto-title">Real Estate CRM Pipeline</div>
+            <div class="auto-sub">Zoho CRM + Zapier</div>
+          </div>
+        </div>
+        <ul class="auto-list">
+          <li>Lead data migration from legacy systems</li>
+          <li>Automated lead scoring & assignment workflows</li>
+          <li>Custom fields for buyer journey stages</li>
+          <li>15+ email nurture sequences with conditional logic</li>
+        </ul>
+        <div class="auto-result">🚀 10,000+ leads/month · 92% delivery rate</div>
+      </div>
+
+      <div class="auto-card reveal reveal-delay-2">
+        <div class="auto-header">
+          <div class="auto-icon-wrap green">🛒</div>
+          <div>
+            <div class="auto-title">E-commerce Cart Recovery</div>
+            <div class="auto-sub">Shopify + Make.com</div>
+          </div>
+        </div>
+        <ul class="auto-list">
+          <li>Multi-channel recovery (Email, SMS, Voicemail)</li>
+          <li>Dynamic product recommendations</li>
+          <li>A/B tested messaging optimization</li>
+          <li>Shopify API integration</li>
+        </ul>
+        <div class="auto-result">💰 28% cart recovery · $150K+ revenue recovered</div>
+      </div>
+
+      <div class="auto-card reveal reveal-delay-3">
+        <div class="auto-header">
+          <div class="auto-icon-wrap blue">🤖</div>
+          <div>
+            <div class="auto-title">AI Customer Support Agent</div>
+            <div class="auto-sub">n8n Platform</div>
+          </div>
+        </div>
+        <ul class="auto-list">
+          <li>Custom AI chat agent for product recommendations</li>
+          <li>Integrated with inventory & pricing database</li>
+          <li>Natural language query handling</li>
+          <li>Auto ticket categorization & routing</li>
+        </ul>
+        <div class="auto-result">⚡ 60% queries handled autonomously · 40% reduced workload</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <p class="section-label reveal">Technical Skills</p>
+    <h2 class="section-title reveal">Full Stack of Expertise</h2>
+    <p class="section-sub reveal">From test frameworks to CRM platforms — a complete toolkit for modern software quality.</p>
+
+    <div class="skills-cloud reveal">
+      <span class="skill-pill featured">🐍 Python</span>
+      <span class="skill-pill featured">⚡ Selenium</span>
+      <span class="skill-pill featured">🎭 Playwright</span>
+      <span class="skill-pill featured">🌲 Cypress</span>
+      <span class="skill-pill">JavaScript</span>
+      <span class="skill-pill">Postman</span>
+      <span class="skill-pill">Git</span>
+      <span class="skill-pill">Jenkins</span>
+      <span class="skill-pill">GitHub Actions</span>
+      <span class="skill-pill featured">🔄 GoHighLevel</span>
+      <span class="skill-pill featured">📊 Zoho CRM</span>
+      <span class="skill-pill featured">🔗 Make.com</span>
+      <span class="skill-pill featured">⚡ Zapier</span>
+      <span class="skill-pill featured">🤖 n8n</span>
+      <span class="skill-pill">AI Agents</span>
+      <span class="skill-pill">JIRA</span>
+      <span class="skill-pill">TestRail</span>
+      <span class="skill-pill">API Testing</span>
+      <span class="skill-pill">MySQL</span>
+      <span class="skill-pill">PostgreSQL</span>
+      <span class="skill-pill">CI/CD</span>
+      <span class="skill-pill">Agile/Scrum</span>
+      <span class="skill-pill">SDLC/STLC</span>
+      <span class="skill-pill">Cross-Browser</span>
+      <span class="skill-pill">Mobile Testing</span>
+      <span class="skill-pill">Performance Testing</span>
+    </div>
+
+    <div class="highlights-grid">
+      <div class="highlight-item reveal">
+        <div class="hi-dot"></div>
+        <div class="hi-text"><strong>20+ Web & Mobile Apps</strong>Led QA from scratch to launch</div>
+      </div>
+      <div class="highlight-item reveal reveal-delay-1">
+        <div class="hi-dot"></div>
+        <div class="hi-text"><strong>50+ GoHighLevel Funnels</strong>100K+ leads managed monthly</div>
+      </div>
+      <div class="highlight-item reveal reveal-delay-2">
+        <div class="hi-dot"></div>
+        <div class="hi-text"><strong>30+ Make.com Workflows</strong>200+ hours saved in automation</div>
+      </div>
+      <div class="highlight-item reveal reveal-delay-3">
+        <div class="hi-dot"></div>
+        <div class="hi-text"><strong>100+ Zapier Automations</strong>Across 50+ integrated apps</div>
+      </div>
+      <div class="highlight-item reveal">
+        <div class="hi-dot"></div>
+        <div class="hi-text"><strong>40% Fewer Post-Release Bugs</strong>Through systematic QA processes</div>
+      </div>
+      <div class="highlight-item reveal reveal-delay-1">
+        <div class="hi-dot"></div>
+        <div class="hi-text"><strong>15+ Agile Teams</strong>Cross-functional collaboration</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY ME -->
+<section id="why" style="background: var(--surface);">
+  <div class="container">
+    <p class="section-label reveal">Why Choose Me</p>
+    <h2 class="section-title reveal">What Sets Me Apart</h2>
+    <p class="section-sub reveal">More than a tester — a strategic partner who thinks like a developer, user, and attacker all at once.</p>
+
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">🎯</div>
+        <div class="why-title">Full-Stack QA</div>
+        <div class="why-desc">Expert in both technical testing AND marketing automation — catching edge cases others miss completely.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon">⚡</div>
+        <div class="why-title">Automation Obsessed</div>
+        <div class="why-desc">If it's manual and repetitive, I'll automate it. Saving you 60-80% of time and operational cost.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-icon">🔍</div>
+        <div class="why-title">Detail-Oriented</div>
+        <div class="why-desc">I think like an attacker, a user, and a developer — covering all angles comprehensively every time.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-icon">💬</div>
+        <div class="why-title">Clear Communicator</div>
+        <div class="why-desc">No technical jargon. I explain bugs and solutions in plain English so your whole team understands.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact">
+  <div class="container">
+    <div class="cta-section reveal">
+      <h2 class="cta-title">Ready to Ship Flawless Products?</h2>
+      <p class="cta-sub">Let's discuss how I can help you ship faster, save money, and scale your product with confidence.</p>
+      <div class="cta-actions">
+        <a href="mailto:anam@example.com" class="btn-primary">Start Your Project Today</a>
+        <a href="#projects" class="btn-outline">View Case Studies</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-copy">© 2025 Anam · Senior QA Engineer & Automation Specialist</div>
+    <div class="footer-badge">Open to Work</div>
+  </div>
+</footer>
+
+<script>
+  // Hamburger menu
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Smooth nav active state
+  const navLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+  const sections = document.querySelectorAll('section[id]');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 100;
+      if (window.scrollY >= sectionTop) current = section.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === `#${current}` ? 'var(--white)' : '';
+    });
+  });
+</script>
+</body>
+</html>
